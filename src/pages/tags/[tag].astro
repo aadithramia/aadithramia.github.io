@@ -1,0 +1,89 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+	const allPosts = await getCollection('blog');
+	const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags || []).flat())];
+
+	return uniqueTags.map((tag) => {
+		const filteredPosts = allPosts.filter((post) => post.data.tags?.includes(tag));
+		return {
+			params: { tag },
+			props: { posts: filteredPosts },
+		};
+	});
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${tag} | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 720px;
+				max-width: calc(100% - 2em);
+				margin: auto;
+				padding: 3em 1em;
+			}
+            h1 {
+                margin-bottom: 1em;
+                font-size: 2em;
+            }
+			ul {
+				list-style-type: none;
+				padding: 0;
+			}
+			ul li {
+				margin-bottom: 1.5rem;
+			}
+			ul li a {
+				text-decoration: none;
+				color: inherit;
+				display: block;
+			}
+			ul li a:hover h2 {
+				color: rgb(var(--accent));
+			}
+			h2 {
+				margin: 0 0 0.5rem 0;
+				font-size: 1.5rem;
+				line-height: 1.2;
+                font-weight: normal;
+			}
+			.date {
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Posts tagged with "{tag}"</h1>
+			<ul>
+				{
+					posts.map((post) => (
+						<li>
+							<a href={`/posts/${post.id}/`}>
+								<h2 class="title">{post.data.title}</h2>
+								<div class="date">
+									<FormattedDate date={post.data.pubDate} />
+								</div>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
