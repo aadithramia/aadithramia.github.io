@@ -1,7 +1,7 @@
 ---
 title: 'Delta Lake - A Primer'
 description: 'Learning Delta Lake hands-on with Spark: what actually happens on disk for create, append, MERGE, UPDATE, DELETE, and checkpoints, one operation at a time.'
-pubDate: 'Dec 27 2026'
+pubDate: 'Dec 27 2026 13:48'
 tags: ['delta-lake', 'spark', 'data-engineering']
 ---
 

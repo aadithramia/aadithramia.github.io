@@ -1,7 +1,7 @@
 ---
 title: 'Delta Lake - Data Organization'
 description: 'Part 2 of learning Delta Lake hands-on: OPTIMIZE, VACUUM, partitioning, Z-ordering, and liquid clustering — how files are organized so data skipping actually works.'
-pubDate: 'Dec 27 2026'
+pubDate: 'Dec 27 2026 14:12'
 tags: ['delta-lake', 'spark', 'data-engineering']
 ---
 
