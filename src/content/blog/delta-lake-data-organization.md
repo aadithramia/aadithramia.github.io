@@ -123,13 +123,13 @@ Rows close together along the line are close together in the multi-dimensional s
 
 That is the entire mechanism. Z-ordering and liquid clustering differ only in which line they draw.
 
-### Two lines: Morton (Z-order) and Hilbert
+### Two lines: Morton (Z-order, used by ZORDER BY) and Hilbert (used by liquid clustering)
 
-![Z-order (Morton) vs Hilbert curve](/images/delta-lake/zorder-vs-hilbert.png)
+![Morton (Z-order) curve, used by OPTIMIZE ... ZORDER BY, vs Hilbert curve, used by liquid clustering](/images/delta-lake/zorder-vs-hilbert.png)
 
-The **Morton curve**, used by Z-ordering, is built by interleaving the bits of the coordinates: take salary and id in binary, alternate their bits, and the result is the sort key. It is cheap to compute, and it produces the characteristic Z pattern — but look at the jumps. The line repeatedly leaps diagonally across the grid. Points adjacent along the line can be far apart in the space, and a square query region is entered and exited many times — in the diagram's shaded square, the Morton line enters 4 times against Hilbert's 3, and the gap widens with grid size. Each entry means another file to open, and files straddling a jump carry inflated min/max ranges.
+The **Morton (Z-order) curve**, used by `OPTIMIZE ... ZORDER BY`, is built by interleaving the bits of the coordinates: take salary and id in binary, alternate their bits, and the result is the sort key. It is cheap to compute, and it produces the characteristic Z pattern — but look at the jumps. The line repeatedly leaps diagonally across the grid. Points adjacent along the line can be far apart in the space, and a square query region is entered and exited many times — in the diagram's shaded square, the Morton line enters 4 times against Hilbert's 3, and the gap widens with grid size. Each entry means another file to open, and files straddling a jump carry inflated min/max ranges.
 
-The **Hilbert curve**, used by liquid clustering, snakes continuously: every step moves to a neighboring cell, no jumps, ever. Neighborhoods along the line are genuine neighborhoods in the space. A query region intersects the line in fewer, longer runs, files cover tighter regions, and skipping discards more. Same idea, strictly better locality — at the cost of a more expensive curve computation, which is why it arrived later.
+The **Hilbert curve**, used by liquid clustering (`CLUSTER BY`), snakes continuously: every step moves to a neighboring cell, no jumps, ever. Neighborhoods along the line are genuine neighborhoods in the space. A query region intersects the line in fewer, longer runs, files cover tighter regions, and skipping discards more. Same idea, strictly better locality — at the cost of a more expensive curve computation, which is why it arrived later.
 
 ### Parallels from elsewhere
 
