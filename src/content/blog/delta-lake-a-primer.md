@@ -35,35 +35,11 @@ Two Windows-specific wrinkles, for anyone reproducing this: Spark on Java 17 nee
 
 ## Create (version 0)
 
-Three rows in: Asha (100), Bala (200), Chitra (300). The folder afterwards:
-
-```
-employees/
-  part-00000-977d4df1-...-c000.snappy.parquet
-  part-00001-2e85a182-...-c000.snappy.parquet
-  _delta_log/
-    00000000000000000000.json
-```
+Three rows in: Asha (100), Bala (200), Chitra (300).
 
 Two Parquet files for three rows, because Spark ran with `local[2]` — two threads, each writing its partition. File count follows parallelism, not row count. This is worth internalizing early: at real scale, file count and file size are things you actively manage (that is most of Part 2).
 
-The commit file `00.json` has five lines, one JSON action per line (trimmed here):
-
-```json
-{"commitInfo":{"operation":"WRITE","isolationLevel":"Serializable",
-  "operationMetrics":{"numFiles":"2","numOutputRows":"3", ...},
-  "engineInfo":"Apache-Spark/3.5.10 Delta-Lake/3.3.3", ...}}
-{"metaData":{"id":"3b640aeb-...","format":{"provider":"parquet"},
-  "schemaString":"{\"type\":\"struct\",\"fields\":[{\"name\":\"id\",...}]}",
-  "partitionColumns":[], ...}}
-{"protocol":{"minReaderVersion":1,"minWriterVersion":2}}
-{"add":{"path":"part-00000-977d4df1-...parquet","size":918,"dataChange":true,
-  "stats":"{\"numRecords\":1,\"minValues\":{\"id\":1,\"name\":\"Asha\",\"salary\":100},
-            \"maxValues\":{\"id\":1,\"name\":\"Asha\",\"salary\":100}, ...}"}}
-{"add":{"path":"part-00001-2e85a182-...parquet","size":927,"dataChange":true,
-  "stats":"{\"numRecords\":2,\"minValues\":{\"id\":2,\"name\":\"Bala\",\"salary\":200},
-            \"maxValues\":{\"id\":3,\"name\":\"Chitra\",\"salary\":300}, ...}"}}
-```
+The folder afterwards holds two Parquet files and `_delta_log/00000000000000000000.json` — five lines, one JSON action per line:
 
 ![Create step output, folder listing, and version 0 commit actions](/images/delta-lake/create-output.png)
 
@@ -91,18 +67,6 @@ DeltaTable.forPath(spark, TABLE_PATH).alias("t")
 
 Bala and Chitra shared a file, and Parquet files cannot be edited in place. So Delta rewrote that whole file: Bala with his new salary, Chitra copied unchanged, Esha added. The commit says exactly that:
 
-```json
-{"commitInfo":{"operation":"MERGE","readVersion":1,
-  "operationMetrics":{"numTargetRowsCopied":"1","numTargetRowsUpdated":"1",
-    "numTargetRowsInserted":"1","numTargetFilesAdded":"1",
-    "numTargetFilesRemoved":"1", ...}}}
-{"add":{"path":"part-00000-178a2ba0-...parquet","size":940,
-  "stats":"{\"numRecords\":3,\"minValues\":{\"id\":2,\"name\":\"Bala\",\"salary\":250},
-            \"maxValues\":{\"id\":5,\"name\":\"Esha\",\"salary\":500}, ...}"}}
-{"remove":{"path":"part-00001-2e85a182-...parquet","size":927,
-  "deletionTimestamp":1798248756237, ...}}
-```
-
 ![MERGE step output and version 2 commit](/images/delta-lake/merge-output.png)
 
 This is **copy-on-write**: updating one row rewrites its entire file, copying the untouched rows (`numTargetRowsCopied: 1` is Chitra). The old file is not deleted; it gets a `remove` action — a file-level tombstone — and stays on disk. That retention is what makes time travel possible, and cleaning it up later is VACUUM's job (Part 2).
@@ -114,13 +78,6 @@ The cost model follows directly: update one row in a 128 MB file and you rewrite
 UPDATE changed Chitra's salary 300 → 350. Same copy-on-write mechanics; the metrics reported `numUpdatedRows: 1` and `numCopiedRows: 2`. The difference from MERGE is where the new values come from: UPDATE modifies existing rows by a condition and expression, with no external dataset, and it cannot insert. MERGE reconciles an incoming dataset against the table atomically — update, insert, and delete clauses in one operation.
 
 DELETE removed Deepak (`id = 4`), who was alone in his file. The whole commit is two lines:
-
-```json
-{"commitInfo":{"operation":"DELETE",
-  "operationMetrics":{"numDeletedRows":"1","numCopiedRows":"0",
-    "numAddedFiles":"0","numRemovedFiles":"1", ...}}}
-{"remove":{"path":"part-00000-1170f72c-...parquet","size":932, ...}}
-```
 
 ![DELETE step output and the two-line version 4 commit](/images/delta-lake/delete-output.png)
 
