@@ -45,7 +45,7 @@ The folder afterwards holds two Parquet files and `_delta_log/000000000000000000
 
 Four kinds of action: `commitInfo` (what operation, metrics, engine), `metaData` (schema and table configuration), `protocol` (minimum reader/writer versions), and one `add` per data file.
 
-Look at the `stats` in each `add`: per-file `numRecords`, and min/max/null-count **per column**. At toy scale these look like rows, but they are not. Min and max are computed independently per column, so for a file containing `(1, Zara, 900)` and `(2, Amit, 100)`, the stats would claim min `(1, Amit, 100)` — a row that never existed. That is fine, because stats exist for **data skipping**: if a query filters `salary > 500` and a file's max salary is 300, the reader never opens that file. Two implementation details worth knowing: stats are a JSON string inside the JSON action, and by default they cover only the first 32 columns, with long strings truncated.
+Look at the `stats` in each `add`: per-file `numRecords`, and min/max/null-count **per column**. At toy scale these look like rows, but they are not. Min and max are computed independently per column, so for a file containing `(1, Zara, 900)` and `(2, Amit, 100)`, the stats would claim min `(1, Amit, 100)` — a row that never existed. That is fine, because stats exist for **data skipping**: if a query filters `salary > 500` and a file's max salary is 300, the reader never opens that file. Two implementation details worth knowing: stats are a JSON string inside the JSON action, and by default they cover only the first 32 columns, with long strings truncated — so column ordering matters, and columns queries filter on belong early in the schema (Part 2 returns to this).
 
 ## Append (version 1)
 
