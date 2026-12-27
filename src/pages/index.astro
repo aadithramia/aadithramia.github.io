@@ -9,40 +9,109 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				text-align: center;
+			}
+			.hero h1 {
+				font-size: 3.1em;
+				font-weight: 500;
+				margin: 0.6em 0 0.1em;
+			}
+			.tagline {
+				font-size: 1.05em;
+				font-weight: lighter;
+				color: rgb(var(--gray-dark));
+				margin: 0.4em 0 0;
+			}
+			.tagline .dot {
+				color: #f75353;
+				font-weight: bold;
+				margin: 0 0.6em;
+			}
+			.pic img {
+				height: 156px;
+				width: 156px;
+				object-fit: cover;
+				border-radius: 50%;
+				margin-top: 1.4em;
+			}
+			.about {
+				max-width: 640px;
+				margin: 1.2em auto 0;
+				font-size: 0.85em;
+				line-height: 1.7;
+				color: rgb(var(--gray));
+			}
+			.social {
+				list-style: none;
+				padding: 0;
+				margin: 1.8em 0 0;
+			}
+			.social li {
+				display: inline-block;
+				padding: 5px 8px;
+				margin: 0 3px;
+			}
+			.social li a {
+				color: #fff;
+				font-size: 0.7em;
+				text-decoration: none;
+			}
+			.social li.red { background: #f75353; }
+			.social li.green { background: #51d466; }
+			.social li.blue { background: #32c8de; }
+			.misc-links {
+				margin-top: 1.4em;
+				font-size: 0.85em;
+			}
+			hr {
+				width: 50%;
+				margin: 3em auto 1.6em;
+			}
+			.contactme {
+				font-size: 0.85em;
+				margin-bottom: 2em;
+			}
+		</style>
 	</head>
 	<body>
-		<Header />
+		<Header hideTitle />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
+			<div class="hero">
+				<h1><b>Aadith</b> Ramia</h1>
+				<p class="tagline">
+					Software Developer<span class="dot">·</span>Data Enthusiast<span class="dot">·</span>Lifetime learner
+				</p>
+			</div>
+			<section class="profile">
+				<div class="pic">
+					<img src="/pic.png" alt="Aadith Ramia" />
+				</div>
+			</section>
+			<div class="about">
+				<p>
+					About me:<br />
+					I am a Back-end Engineer with a deep passion for building intelligent systems.<br />
+					I see myself as a work-in-progress and continuously work towards reinventing myself.<br />
+					Mining for intelligence from data has always inspired me. I completed a Master's in
+					Analytics at Georgia Tech to build expertise in this area.<br />
+					I love problem solving and tinkering with new technologies. These days I work as a
+					data engineer and write here about what I am learning, starting with Delta Lake and AI.
+				</p>
+			</div>
+			<ul class="social">
+				<li class="red"><a href="https://www.linkedin.com/in/aadith" target="_blank">LinkedIn</a></li>
+				<li class="green"><a href="/posts">Blog</a></li>
+				<li class="blue"><a href="https://github.com/aaadith" target="_blank">GitHub</a></li>
 			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
+			<p class="misc-links">
+				<a href="/accomplishments">Accomplishments</a>
 			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<hr />
+			<div class="contactme" id="contact">
+				<a href="https://goo.gl/forms/z49z9OPw27FJskEt1" target="_blank">Leave a message</a>
+			</div>
 		</main>
 		<Footer />
 	</body>

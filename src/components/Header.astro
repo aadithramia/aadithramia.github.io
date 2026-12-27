@@ -1,15 +1,23 @@
 ---
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+
+interface Props {
+	hideTitle?: boolean;
+}
+
+const { hideTitle = false } = Astro.props;
 ---
 
 <header>
 	<nav>
-		<h2><a href="/"><b>{SITE_TITLE.split(' ')[0]}</b> {SITE_TITLE.split(' ').slice(1).join(' ')}</a></h2>
+		{!hideTitle && (
+			<h2><a href="/"><b>{SITE_TITLE.split(' ')[0]}</b> {SITE_TITLE.split(' ').slice(1).join(' ')}</a></h2>
+		)}
 		<div class="internal-links">
 			<HeaderLink href="/posts">Posts</HeaderLink>
 			<HeaderLink href="/tags">Tags</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href="/">About</HeaderLink>
 		</div>
 	</nav>
 </header>
@@ -37,6 +45,7 @@ import HeaderLink from './HeaderLink.astro';
 	nav {
 		display: flex;
 		align-items: center;
+		min-height: 2.6em;
 	}
 	.internal-links {
 		margin-left: auto;
