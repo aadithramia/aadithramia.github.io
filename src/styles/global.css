@@ -188,3 +188,8 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+/* Tables: left-aligned, no justification/hyphenation */
+table { border-collapse: collapse; text-align: left; hyphens: none; font-size: 0.95em; margin: 1.5em 0; }
+th, td { padding: 0.6em 0.8em; vertical-align: top; text-align: left; border-bottom: 1px solid rgb(var(--gray-light)); }
+th { font-weight: 700; border-bottom: 2px solid rgb(var(--gray)); }
+.prose h1, .prose h2, .prose h3, .prose h4 { text-align: left; hyphens: none; }
