@@ -105,8 +105,13 @@ p {
 	margin-bottom: 1em;
 }
 
+.prose {
+	text-align: justify;
+	hyphens: auto;
+}
+
 .prose p {
-	margin-bottom: 2em;
+	margin-bottom: 1.2em;
 }
 
 textarea {
