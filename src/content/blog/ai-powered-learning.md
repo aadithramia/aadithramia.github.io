@@ -53,9 +53,9 @@ From there, learning and building went together: discuss a concept, build a smal
 
 ## Level 4: Documenting and Publishing
 
-A lab that well-documented raised an obvious question: why keep it private? Which brings us to this website. For years my writing lived on an [old blogspot](https://algohub.blogspot.com/) that went dormant when life got busy. Restarting it was a 2027 goal; it happened in December 2026 instead, because the cost collapsed.
+Once a learning exercise completed, with all the context gathered over the discussion at its disposal, the AI was able to put it into a well-structured document. It was even able to run the code in its own VM to gather screenshots and make the documentation complete. These documents encouraged me to revive my long-dormant blogging habit — which is how this site came into existence this Christmas weekend, replacing the [old blogspot](https://algohub.blogspot.com/) that had gone quiet years ago.
 
-The workflow: we shape an article together from the learning record — outline, draft, iterations to polish, screenshots from the actual lab output. Then publishing is mechanical: files written into the site repo on my VM, one paste to build, commit, and push, and [GitHub Actions](https://docs.github.com/en/actions) deploys it. Text-only changes can go through a GitHub connector directly. My job is judgment — what to cover, what sounds like me, what to cut. The toil around it is handled.
+The workflow since then: we shape an article together from the learning record — outline, draft, iterations to polish. Publishing is mechanical: files written into the site repo, one paste to build, commit, and push, and [GitHub Actions](https://docs.github.com/en/actions) deploys it; text-only changes can go directly through a GitHub connector, as several edits to this very article did. My job is judgment — what to cover, what sounds like me, what to cut. The toil around it is handled.
 
 This is the compounding loop I did not expect when this started: learning produces a lab, the lab produces discussions, the discussions produce articles, and the articles are public evidence of learning that also serve as my own study material. Each level makes the next one cheaper.
 
