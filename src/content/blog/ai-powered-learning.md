@@ -32,7 +32,7 @@ Second, voice. The ability to have voice calls took it a notch further. Typing a
 
 ## The record: notes in Notion
 
-A quiz that adapts generates state — rounds, verdicts, weak areas — and state needs a home. This section is not a level of its own; it is the layer underneath all of them. Chat is ephemeral. If all of this lived only in conversation history, it would be unsearchable within weeks. So the learning record lives in [Notion](https://www.notion.so/), which the AI maintains at my direction as we go:
+A quiz that adapts generates state — rounds, verdicts, weak areas — and state needs a home. This section is not a level of its own; it is the layer underneath all of them. Chat is ephemeral. If all of this lived only in conversation history, it would be unsearchable within weeks. So the learning record lives in Notion, which the AI maintains at my direction as we go:
 
 - **Quiz Rounds** — every round logged: questions, my answers, verdicts, answer keys. Seventy-seven rounds of evidence about what I know and what I keep missing.
 - **Knowledge Map and Knowledge Base** — concepts get their own pages: training-serving skew, webhooks vs polling, harness engineering, distillation. When a concept recurs, its page is merged and updated rather than duplicated, so my weak areas form a visible map instead of scattered chat fragments.
