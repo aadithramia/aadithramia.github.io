@@ -5,7 +5,7 @@ pubDate: 'Dec 27 2026 17:27'
 tags: ['ai-learning', 'meta', 'learning']
 ---
 
-The ground under software engineering is shifting, and keeping up means learning continuously — consistently, deeply, and hands-on — amidst hectic competing priorities. 2026 saw my online learning process go through a progressive evolution, in tandem with the increasing capabilities of AI. As the year draws to an end, I thought it worthwhile to look back on how this aspect of my life has transformed over the past few months. So here goes.
+The ground under software engineering is shifting, and keeping up means learning continuously — consistently, deeply, and hands-on — amidst hectic competing priorities. 2026 saw my online learning process go through a progressive evolution, in tandem with the increasing capabilities of AI. As the year draws to a close, I thought it worthwhile to look back on how this aspect of my life has transformed over the past few months. So here goes.
 
 ## Level 1: From Sounding Board to Tracker
 
@@ -51,9 +51,9 @@ The same pattern then set up my [Delta Lake](https://delta.io/) lab with [Apache
 
 ## Level 4: Documenting and Publishing
 
-Once a learning exercise completed, with all the context gathered over the discussion at its disposal, the AI was able to put it into a well-structured document. It was even able to run the code in its own VM to gather screenshots and make the documentation complete. The full story of the first such exercise is in these two articles — [Delta Lake – A Primer](/posts/delta-lake-a-primer) and [Delta Lake – Data Organization](/posts/delta-lake-data-organization), with code in my [Spark_Deltalake repo](https://github.com/aadithramia/Spark_Deltalake). These documents encouraged me to revive my long-dormant blogging habit — which is how this site came into existence this Christmas weekend.
+Once a learning exercise completed, with all the context gathered over the discussion at its disposal, Muse was able to put it into a well-structured document. It was even able to run the code in its own VM to gather screenshots and make the documentation complete. The full story of the first such exercise is in these two articles — [Delta Lake – A Primer](/posts/delta-lake-a-primer) and [Delta Lake – Data Organization](/posts/delta-lake-data-organization), with code in my [Spark_Deltalake repo](https://github.com/aadithramia/Spark_Deltalake). These documents encouraged me to revive my long-dormant blogging habit — which is how this site came into existence this Christmas weekend.
 
-The workflow since then: we shape an article together from the learning record — outline, draft, iterations to polish. Publishing is mechanical: files written into the site repo, one paste to build, commit, and push, and [GitHub Actions](https://docs.github.com/en/actions) deploys it; text-only changes can go directly through a GitHub connector, as several edits to this very article did. My job is judgment — what to cover, what sounds like me, what to cut. The toil around it is handled.
+My workflow: we shape an article together from the learning record — outline, draft, iterations to polish. Publishing is mechanical: files written into the site repo, one paste to build, commit, and push, and [GitHub Actions](https://docs.github.com/en/actions) deploys it; text-only changes can go directly through a GitHub connector, as several edits to this very article did. My job is judgment — what to cover, what sounds like me, what to cut. The toil around it is handled.
 
 This is the compounding loop I did not expect when this started: learning produces a lab, the lab produces discussions, the discussions produce articles, and the articles are public evidence of learning that also serve as my own study material. Each level makes the next one cheaper.
 
