@@ -92,6 +92,24 @@ const postsByYear = posts.reduce((acc, post) => {
 				color: rgb(var(--accent));
 				text-decoration: underline;
 			}
+			.post-main {
+				display: flex;
+				flex-direction: column;
+				gap: 0.25rem;
+			}
+			.post-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+			}
+			.post-tag {
+				font-size: 0.85rem;
+				color: rgb(var(--accent));
+				text-decoration: none;
+			}
+			.post-tag:hover {
+				text-decoration: underline;
+			}
 			@media (max-width: 720px) {
 				ul li {
 					flex-direction: column;
@@ -127,9 +145,18 @@ const postsByYear = posts.reduce((acc, post) => {
 									<span class="date">
 										<FormattedDate date={post.data.pubDate} />
 									</span>
-									<a href={`/posts/${post.id}/`} class="title">
-										{post.data.title}
-									</a>
+									<span class="post-main">
+										<a href={`/posts/${post.id}/`} class="title">
+											{post.data.title}
+										</a>
+										{post.data.tags && post.data.tags.length > 0 && (
+											<span class="post-tags">
+												{post.data.tags.map((tag) => (
+													<a href={`/tags/${tag}`} class="post-tag">#{tag}</a>
+												))}
+											</span>
+										)}
+									</span>
 								</li>
 							))}
 						</ul>
