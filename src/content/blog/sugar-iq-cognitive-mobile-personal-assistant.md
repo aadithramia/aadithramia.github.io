@@ -2,7 +2,7 @@
 title: 'Sugar.IQ – A Cognitive Mobile Personal Assistant for Diabetic Patients'
 description: 'ISYE 6501 course project: designing a system that predicts sugar levels for diabetic patients using regression, empirical Bayesian inference, PCA, direct multi-step forecasting and CUSUM alerts.'
 pubDate: 'Apr 15 2019'
-tags: ['machine-learning', 'georgia-tech', 'healthcare', 'time-series']
+tags: ['machine-learning', 'georgia-tech', 'time-series']
 ---
 
 *ISYE 6501 – Course Project, Georgia Tech. Originally written on 15 April 2019. The [original PDF](/Sugar.IQ%20-%20A%20Cognitive%20Mobile%20Personal%20Assistant%20for%20Diabetic%20Patients.pdf) is preserved on this site; this post is its full text.*
