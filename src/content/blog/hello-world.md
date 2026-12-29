@@ -2,7 +2,7 @@
 title: 'Hello World - AI Edition'
 description: 'Restarting my writing after a long gap — what this site is for, and how AI helps me keep posting low-effort so the focus stays on learning.'
 pubDate: 'Dec 26 2026'
-tags: ['meta', 'learning']
+tags: []
 ---
 
 Hello world — again. This time, with AI.

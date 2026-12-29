@@ -2,7 +2,7 @@
 title: 'AI-Powered Learning'
 description: 'How I learn with an AI assistant that remembers: tracking a Stanford course, a daily quiz that adapts to weak areas, notes in Notion, a hands-on lab on my VM, and publishing what I learn.'
 pubDate: 'Dec 27 2026 17:27'
-tags: ['ai-learning', 'meta', 'learning']
+tags: []
 ---
 
 The ground under software engineering is shifting, and keeping up means learning continuously — consistently, deeply, and hands-on — amidst hectic competing priorities. 2026 saw my online learning process go through a progressive evolution, in tandem with the increasing capabilities of AI. As the year draws to a close, I thought it worthwhile to look back on how this aspect of my life has transformed over the past few months. So here goes.
