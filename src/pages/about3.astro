@@ -17,9 +17,16 @@ const recentPosts = (await getCollection('blog'))
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
 			.about-wrap {
-				max-width: 720px;
-				margin: 2em auto 0;
+				max-width: 960px;
+				margin: 2.5em auto 0;
 				padding: 0 1em;
+				display: flex;
+				gap: 3em;
+				align-items: flex-start;
+			}
+			.about-content { flex: 1; min-width: 0; }
+			@media (max-width: 700px) {
+				.about-wrap { flex-direction: column; align-items: center; gap: 1.5em; }
 			}
 			h1 {
 				font-size: 2em;
@@ -27,13 +34,10 @@ const recentPosts = (await getCollection('blog'))
 				margin: 0 0 0.8em;
 				text-align: left;
 			}
-			.pic {
-				float: left;
-				margin: 0 1.5em 1em 0;
-			}
+			.pic { flex-shrink: 0; }
 			.pic img {
-				height: 156px;
-				width: 156px;
+				height: 280px;
+				width: 280px;
 				object-fit: cover;
 				border-radius: 50%;
 			}
@@ -45,7 +49,7 @@ const recentPosts = (await getCollection('blog'))
 			}
 			.recent {
 				clear: both;
-				max-width: 720px;
+				max-width: 960px;
 				margin: 2.5em auto 2em;
 				padding: 0 1em;
 				text-align: left;
@@ -69,10 +73,11 @@ const recentPosts = (await getCollection('blog'))
 		<Header />
 		<main>
 			<div class="about-wrap">
-				<h1>About Me</h1>
 				<div class="pic">
 					<img src="/pic.svg" alt="Aadith Ramia" />
 				</div>
+				<div class="about-content">
+				<h1>About Me</h1>
 				<div class="about">
 					<p>
 						I'm a software engineer working on large-scale data systems. I enjoy the whole
@@ -93,6 +98,7 @@ const recentPosts = (await getCollection('blog'))
 				<p class="misc-links">
 					<a href="/accomplishments">Accomplishments</a>
 				</p>
+				</div>
 			</div>
 			<section class="recent">
 				<h2>Recent posts</h2>
