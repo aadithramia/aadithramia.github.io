@@ -17,11 +17,11 @@ const recentPosts = (await getCollection('blog'))
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
 			.about-wrap {
-				max-width: 1200px;
+				max-width: 1300px;
 				margin: 2em auto 0;
 				padding: 0 1em;
 				display: flex;
-				gap: 2.5em;
+				gap: 2em;
 				align-items: flex-start;
 			}
 			.about-content { flex: 1; min-width: 0; }
@@ -34,7 +34,7 @@ const recentPosts = (await getCollection('blog'))
 				margin: 0 0 0.5em;
 				text-align: left;
 			}
-			.pic { flex-shrink: 0; }
+			.pic { flex-shrink: 0; margin-left: -2em; }
 			.pic img {
 				height: 280px;
 				width: 280px;
@@ -49,7 +49,7 @@ const recentPosts = (await getCollection('blog'))
 			}
 			.recent {
 				clear: both;
-				max-width: 1200px;
+				max-width: 1300px;
 				margin: 2em auto 2em;
 				padding: 0 1em;
 				text-align: left;
