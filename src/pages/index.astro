@@ -1,9 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const recentPosts = (await getCollection('blog'))
@@ -16,109 +16,90 @@ const recentPosts = (await getCollection('blog'))
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
-			main {
-				text-align: center;
+			.about-wrap {
+				max-width: 1300px;
+				margin: 2em auto 0;
+				padding: 0 1em;
+				display: flex;
+				gap: 2em;
+				align-items: flex-start;
 			}
-			.hero h1 {
-				font-size: 3.1em;
+			.about-content { flex: 1; min-width: 0; }
+			@media (max-width: 700px) {
+				.about-wrap { flex-direction: column; align-items: center; gap: 1.5em; }
+			}
+			h1 {
+				font-size: 2em;
 				font-weight: 500;
-				margin: 0.6em 0 0.1em;
+				margin: 0 0 0.5em;
+				text-align: left;
 			}
-			.tagline {
-				font-size: 1.05em;
-				font-weight: lighter;
-				color: rgb(var(--gray-dark));
-				margin: 0.4em 0 0;
-			}
-			.tagline .dot {
-				color: #f75353;
-				font-weight: bold;
-				margin: 0 0.6em;
-			}
+			.pic { flex-shrink: 0; margin-left: -2em; }
 			.pic img {
-				height: 156px;
-				width: 156px;
+				height: 280px;
+				width: 280px;
 				object-fit: cover;
 				border-radius: 50%;
-				margin-top: 1.4em;
 			}
-			.about { text-align: left;
-				max-width: 640px;
-				margin: 1.2em auto 0;
-				font-size: 0.85em;
-				line-height: 1.7;
-				color: rgb(var(--gray));
+			.about {
+				font-size: 0.95em;
+				line-height: 1.6;
+				color: rgb(var(--gray-dark));
+				text-align: justify;
 			}
-			.social {
-				list-style: none;
-				padding: 0;
-				margin: 1.8em 0 0;
+			.recent {
+				clear: both;
+				max-width: 1300px;
+				margin: 2em auto 2em;
+				padding: 0 1em;
+				text-align: left;
 			}
-			.social li {
-				display: inline-block;
-				padding: 5px 8px;
-				margin: 0 3px;
-			}
-			.social li a {
-				color: #fff;
-				font-size: 0.7em;
-				text-decoration: none;
-			}
-			.social li.red { background: #f75353; }
-			.social li.green { background: #51d466; }
-			.social li.blue { background: #32c8de; }
-			.misc-links {
-				margin-top: 1.4em;
-				font-size: 0.85em;
-			}
-			hr {
-				width: 50%;
-				margin: 3em auto 1.6em;
-			}
-			.contactme {
-				font-size: 0.85em;
-				margin-bottom: 2em;
-			}
-		.recent { max-width: 640px; margin: 2.5em auto 2em; text-align: left; }
 			.recent h2 { font-size: 1.1em; }
 			.recent ul { list-style: none; padding: 0; }
-			.recent li { display: flex; justify-content: space-between; gap: 1em; padding: 0.35em 0; border-bottom: 1px solid rgb(var(--gray-light)); font-size: 0.9em; }
+			.recent li {
+				display: flex;
+				justify-content: space-between;
+				gap: 1em;
+				padding: 0.35em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				font-size: 0.9em;
+			}
 			.recent .date { color: rgb(var(--gray)); white-space: nowrap; }
 			.recent .all-posts { font-size: 0.85em; margin-top: 0.8em; }
+			.misc-links { clear: both; font-size: 0.85em; margin-top: 1.4em; }
 		</style>
 	</head>
 	<body>
-		<Header hideTitle />
+		<Header />
 		<main>
-			<div class="hero">
-				<h1><b>Aadith</b> Ramia</h1>
-			</div>
-			<section class="profile">
+			<div class="about-wrap">
 				<div class="pic">
 					<img src="/pic.svg" alt="Aadith Ramia" />
 				</div>
-			</section>
-			<div class="about">
-				<p>
-					I'm a software engineer working on large-scale data systems. I enjoy the whole
-					craft — from studying the design of complex systems to solving hard problems.
+				<div class="about-content">
+				<h1>About Me</h1>
+				<div class="about">
+					<p>
+						I'm a software engineer working on large-scale data systems. I enjoy the whole
+						craft — from studying the design of complex systems to solving hard problems.
+					</p>
+					<p>
+						I've long been curious about what statistical analysis can reveal in data. That
+						curiosity led me to pursue a Master's in Analytics at Georgia Tech while working.
+						Then, plot twist: just as I graduated in 2022, LLMs took off. So I'm a student
+						again, this time learning AI.
+					</p>
+					<p>
+						This site is my public notebook. I write about what I'm learning — systems design,
+						data, and AI — what I try, and what breaks along the way. Partly so future-me can
+						find it, and partly in case it helps someone else stuck on the same thing.
+					</p>
+				</div>
+				<p class="misc-links">
+					<a href="/accomplishments">Accomplishments</a>
 				</p>
-				<p>
-					I've long been curious about what statistical analysis can reveal in data. That
-					curiosity led me to pursue a Master's in Analytics at Georgia Tech while working.
-					Then, plot twist: just as I graduated in 2022, LLMs took off. So I'm a student
-					again, this time learning AI.
-				</p>
-				<p>
-					This site is my public notebook. I write about what I'm learning — systems design,
-					data, and AI — what I try, and what breaks along the way. Partly so future-me can
-					find it, and partly in case it helps someone else stuck on the same thing.
-				</p>
+				</div>
 			</div>
-			<p class="misc-links">
-				<a href="/accomplishments">Accomplishments</a>
-			</p>
-
 			<section class="recent">
 				<h2>Recent posts</h2>
 				<ul>
