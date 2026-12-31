@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const recentPosts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.about-wrap {
+				max-width: 1300px;
+				margin: 2em auto 0;
+				padding: 0 1em;
+				display: flex;
+				gap: 2em;
+				align-items: flex-start;
+			}
+			.about-content { flex: 1; min-width: 0; }
+			@media (max-width: 700px) {
+				.about-wrap { flex-direction: column; align-items: center; gap: 1.5em; }
+			}
+			h1 {
+				font-size: 2em;
+				font-weight: 500;
+				margin: 0 0 0.5em;
+				text-align: left;
+			}
+			.pic { flex-shrink: 0; margin-left: -2em; }
+			.pic img {
+				height: 280px;
+				width: 280px;
+				object-fit: cover;
+				border-radius: 50%;
+			}
+			.about {
+				font-size: 0.95em;
+				line-height: 1.6;
+				color: rgb(var(--gray-dark));
+				text-align: justify;
+			}
+			.recent {
+				clear: both;
+				max-width: 1300px;
+				margin: 2em auto 2em;
+				padding: 0 1em;
+				text-align: left;
+			}
+			.recent h2 { font-size: 1.1em; }
+			.recent ul { list-style: none; padding: 0; }
+			.recent li {
+				display: flex;
+				justify-content: space-between;
+				gap: 1em;
+				padding: 0.35em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				font-size: 0.9em;
+			}
+			.recent .date { color: rgb(var(--gray)); white-space: nowrap; }
+			.recent .all-posts { font-size: 0.85em; margin-top: 0.8em; }
+			.misc-links { clear: both; font-size: 0.85em; margin-top: 1.4em; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="about-wrap">
+				<div class="pic">
+					<img src="/pic25.svg" alt="Aadith Ramia" />
+				</div>
+				<div class="about-content">
+				<h1>About Me</h1>
+				<div class="about">
+					<p>
+						I'm a software engineer working on large-scale data systems. I enjoy the whole
+						craft — from studying the design of complex systems to solving hard problems.
+					</p>
+					<p>
+						I've long been curious about what statistical analysis can reveal in data. That
+						curiosity led me to pursue a Master's in Analytics at Georgia Tech while working.
+						Then, plot twist: just as I graduated in 2022, LLMs took off. So I'm a student
+						again, this time learning AI.
+					</p>
+					<p>
+						This site is my public notebook. I write about what I'm learning — systems design,
+						data, and AI — what I try, and what breaks along the way. Partly so future-me can
+						find it, and partly in case it helps someone else stuck on the same thing.
+					</p>
+				</div>
+				<p class="misc-links">
+					<a href="/accomplishments">Accomplishments</a>
+				</p>
+				</div>
+			</div>
+			<section class="recent">
+				<h2>Recent posts</h2>
+				<ul>
+					{
+						recentPosts.map((post) => (
+							<li>
+								<a href={`/posts/${post.id}/`}>{post.data.title}</a>
+								<span class="date"><FormattedDate date={post.data.pubDate} /></span>
+							</li>
+						))
+					}
+				</ul>
+				<p class="all-posts"><a href="/posts">View all posts →</a></p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
